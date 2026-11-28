@@ -7,7 +7,7 @@ Writes, next to this script's folder:
                                     origin at floor level in the middle of the footprint)
     Factions/Model/totem.png        its texture, 32 texels a metre (the game's pixel look: no blur, shading drawn in)
     Factions/icons/claim_totem.png  the item's icon (256 px, drawn from the model at 32 px like the game's stations)
-    Factions/icon.png               the mod's icon (the totem on a banded ground)
+(The mod's own icon, Factions/icon.png, is tools/mod_icon.py's.)
 With a folder: also pictures of the model there, to judge it by.
 
 The totem is 2 x 2 building cells (0.5 m) wide and 7 cells (1.75 m) high: a base of squared stones with a niche in
@@ -555,21 +555,6 @@ def icon(model, tex, size=32, az=32, el=26, show=None):
     return out
 
 
-def mod_icon(item):
-    """The mod's icon: the totem with a shadow on a ground of eight flat bands (as the game's example mods have)."""
-    ground = Image.new("RGBA", (256, 256))
-    top, bottom = (104, 118, 62), (38, 54, 34)
-    for i in range(8):
-        c = tuple(round(top[k] + (bottom[k] - top[k]) * i / 7) for k in range(3)) + (255,)
-        ground.paste(c, (0, i * 32, 256, i * 32 + 32))
-    big = item.resize((240, 240), Image.NEAREST)
-    shadow = Image.new("RGBA", big.size, (0, 0, 0, 0))
-    shadow.putalpha(big.split()[3].point(lambda v: 110 if v > 40 else 0))
-    ground.alpha_composite(shadow, (14, 14))
-    ground.alpha_composite(big, (8, 8))
-    return ground.convert("RGB")
-
-
 def grass(model, half=64, shown=None):
     """A square of ground for the previews, 32 texels a metre, with the totem's shadow on it."""
     rng = np.random.default_rng(3)
@@ -619,13 +604,12 @@ def previews(model, tex, item, folder):
     # And from 8 m: does it still read?
     shot(model, tex, camera(25, 8, (0, 0.9, 0), 8.0), 1280, 720, 360 / np.tan(np.radians(30))).save(
         os.path.join(folder, "totem_at_8m.png"))
-    # The texture and the icons, large.
+    # The texture and the item's icon, large.
     t = Image.fromarray(tex, "RGB")
-    sheet = Image.new("RGB", (t.width * 4 + 256 * 2 + 48, max(t.height * 4, 256) + 32), (70, 74, 82))
+    sheet = Image.new("RGB", (t.width * 4 + 256 + 48, max(t.height * 4, 256) + 32), (70, 74, 82))
     sheet.paste(t.resize((t.width * 4, t.height * 4), Image.NEAREST), (16, 16))
     sheet.paste(item, (t.width * 4 + 32, 16), item)
-    sheet.paste(mod_icon(item), (t.width * 4 + 32 + 256, 16))
-    sheet.save(os.path.join(folder, "totem_texture_and_icons.png"))
+    sheet.save(os.path.join(folder, "totem_texture_and_icon.png"))
 
 
 def main():
@@ -637,7 +621,6 @@ def main():
     model.write_obj(os.path.join(OUT, "Model", "totem.obj"), tex.shape[0])
     item = icon(model, tex)
     item.save(os.path.join(OUT, "icons", "claim_totem.png"))
-    mod_icon(item).save(os.path.join(OUT, "icon.png"))
 
     lo, hi = model.size()
     print("texture %d x %d, %d faces" % (TW, tex.shape[0], len(model.quads)))
