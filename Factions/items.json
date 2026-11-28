@@ -1,0 +1,13 @@
+{
+    "items": [
+        // Starts as the small chest: the placed totem is a container for its upkeep. Its model comes from code (Model.cs).
+        {
+            "id": "factions.claim_totem",
+            "copy": "chest_small",
+            "name": "Claim Totem",
+            "description": "Claims the land around it for your faction while it holds upkeep.",
+            "icon": "icons/claim_totem.png",
+            "stackSize": 1
+        }
+    ]
+}

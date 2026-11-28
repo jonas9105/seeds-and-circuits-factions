@@ -1,0 +1,8 @@
+{
+    "id": "official.factions",
+    "name": "Factions",
+    "version": "0.1.0",
+    "author": "Seeds & Circuits",
+    "side": "both",
+    "description": "Factions and land claims for servers. A claim totem protects the land around it from outsiders while it is kept stocked with building materials. Open source, MIT."
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build settings and game references: ../Mod.props. Output: bin/Factions/ -->
+  <PropertyGroup>
+    <AssemblyName>Factions</AssemblyName>
+    <ModFolder>Factions</ModFolder>
+  </PropertyGroup>
+  <Import Project="../Mod.props" />
+  <ItemGroup>
+    <None Include="items.json;recipes.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Model/**;icons/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

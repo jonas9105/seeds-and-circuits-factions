@@ -1,0 +1,6 @@
+<Project>
+  <!-- Copy to local.props and point it at your game. -->
+  <PropertyGroup>
+    <GameManaged>C:/Games/Seeds &amp; Circuits/Seeds &amp; Circuits_Data/Managed</GameManaged>
+  </PropertyGroup>
+</Project>

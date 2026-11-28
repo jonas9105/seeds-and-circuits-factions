@@ -1,0 +1,40 @@
+<Project>
+  <!--
+    Build settings and game references for the mod.
+
+    GameManaged = the game's managed DLLs, one of
+      - a game install    "<game folder>/Seeds & Circuits_Data/Managed"   (has everything)
+      - a project copy    its Library/ScriptAssemblies, plus UnityManaged = "<Unity>/Editor/Data/Managed/UnityEngine"
+
+    Pass it on the command line, or put it in local.props next to this file (git ignores that file):
+
+      dotnet build Factions -c Release -p:GameManaged="C:/Games/Seeds & Circuits/Seeds & Circuits_Data/Managed"
+  -->
+  <Import Project="local.props" Condition="Exists('$(MSBuildThisFileDirectory)local.props')" />
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <OutputPath>bin/$(ModFolder)/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>portable</DebugType>
+    <UnityManaged Condition="'$(UnityManaged)' == ''">$(GameManaged)</UnityManaged>
+  </PropertyGroup>
+  <Target Name="NeedGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GameManaged)' == '' or !Exists('$(GameManaged)')"
+           Text="Set GameManaged to the game's Managed folder (see Mod.props)." />
+  </Target>
+  <ItemGroup>
+    <!-- Private=false: the game already has these, so the mod folder only gets the mod's own DLL. -->
+    <Reference Include="$(GameManaged)/SeedsAndCircuits.*.dll" Private="false" />
+    <Reference Include="$(GameManaged)/Unity.*.dll" Private="false" />
+    <Reference Include="$(GameManaged)/UnityEngine.UI.dll" Private="false" />
+    <!-- Unity's modules (UnityEngine.*.dll; not the UnityEngine.dll facade, which duplicates them). -->
+    <Reference Include="$(UnityManaged)/UnityEngine.*.dll" Exclude="$(UnityManaged)/UnityEngine.UI.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="mod.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="icon.png" Condition="Exists('icon.png')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

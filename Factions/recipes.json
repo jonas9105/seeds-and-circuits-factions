@@ -1,0 +1,6 @@
+{
+    "recipes": [
+        { "result": "factions.claim_totem", "count": 1,
+          "ingredients": [ { "item": "log", "count": 2 }, { "item": "stone", "count": 10 } ] }
+    ]
+}
